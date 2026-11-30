@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { getMyFavorites } from '../services/community';
 import { ArrowRight, Heart } from 'lucide-react';
+import StartupLogo from '../components/StartupLogo';
 
 const Favorites = () => {
   const [favorites, setFavorites] = useState([]);
@@ -39,11 +40,7 @@ const Favorites = () => {
                 {favorites.map(startup => (
                     <div key={startup.startup_id} className="bg-white p-4 rounded-xl shadow-sm flex items-center border border-gray-100 hover:shadow-md transition">
                          <div className="w-16 h-16 rounded-lg bg-gray-100 flex items-center justify-center mr-4 overflow-hidden flex-shrink-0">
-                            {startup.logo_url ? (
-                                <img src={startup.logo_url} alt={startup.name} className="w-full h-full object-cover" />
-                            ) : (
-                                <span className="font-bold text-gray-400">{startup.name.charAt(0)}</span>
-                            )}
+                            <StartupLogo startup={startup} textClassName="text-xl font-bold" />
                         </div>
                         <div className="flex-grow">
                             <h3 className="font-bold text-lg">{startup.name}</h3>

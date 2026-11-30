@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { getAllStartups, getSectors, getTags } from "../services/startups";
 import { ArrowRight, Search, Tag } from "lucide-react";
+import StartupLogo from "../components/StartupLogo";
 
 const Home = () => {
   const [startups, setStartups] = useState([]);
@@ -197,17 +198,7 @@ const Home = () => {
                 <div className="flex items-start justify-between mb-4">
                   <div className="flex items-center">
                     <div className="w-12 h-12 rounded-lg bg-gray-100 flex items-center justify-center mr-3 overflow-hidden border border-gray-200">
-                      {startup.logo_url ? (
-                        <img
-                          src={startup.logo_url}
-                          alt={startup.name}
-                          className="w-full h-full object-cover"
-                        />
-                      ) : (
-                        <span className="text-xl font-bold text-gray-400">
-                          {startup.name.charAt(0)}
-                        </span>
-                      )}
+                      <StartupLogo startup={startup} textClassName="text-xl font-bold" />
                     </div>
                     <div>
                       <h3 className="font-bold text-gray-800 text-lg group-hover:text-blue-600 transition">

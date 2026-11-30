@@ -13,6 +13,7 @@ import {
   getFavoriteCount,
 } from "../services/community";
 import { makeInvestment } from "../services/investment";
+import StartupLogo from "../components/StartupLogo";
 import { getStartupAnalytics } from "../services/analytics";
 import { toast } from "react-hot-toast";
 import {
@@ -205,17 +206,7 @@ const StartupDetails = () => {
       <div className="bg-white rounded-xl shadow-sm p-8 mb-6 flex items-center justify-between border border-gray-100">
         <div className="flex items-center">
           <div className="w-24 h-24 rounded-lg bg-gray-100 flex items-center justify-center mr-6 overflow-hidden">
-            {startup.logo_url ? (
-              <img
-                src={startup.logo_url}
-                className="w-full h-full object-cover"
-                alt={startup.name}
-              />
-            ) : (
-              <span className="text-3xl font-bold text-gray-400">
-                {startup.name.charAt(0)}
-              </span>
-            )}
+            <StartupLogo startup={startup} textClassName="text-3xl font-bold" />
           </div>
           <div>
             <h1 className="text-3xl font-bold text-gray-800">{startup.name}</h1>

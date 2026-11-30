@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { getMyStartups } from "../services/startups";
+import StartupLogo from "../components/StartupLogo";
 import {
   getMyProfile,
   updateProfile,
@@ -352,15 +353,7 @@ const Profile = () => {
                 >
                   <div className="flex items-center">
                     <div className="w-12 h-12 rounded bg-gray-200 flex items-center justify-center mr-4 text-gray-500 font-bold text-lg overflow-hidden">
-                      {startup.logo_url ? (
-                        <img
-                          src={startup.logo_url}
-                          alt={startup.name}
-                          className="w-full h-full object-cover rounded"
-                        />
-                      ) : (
-                        startup.name?.[0] || "?"
-                      )}
+                      <StartupLogo startup={startup} textClassName="text-lg font-bold" />
                     </div>
                     <div>
                       <h4 className="font-bold text-gray-800">
