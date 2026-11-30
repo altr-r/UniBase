@@ -1,0 +1,36 @@
+# Render Blueprint: creates the backend service + static frontend in one go.
+# Dashboard path: Render -> New -> Blueprint -> pick this repo.
+# Env vars marked sync: false are filled in on the Render dashboard
+# (never committed). Deploy the backend first, copy its URL, then set
+# VITE_API_URL on the frontend and deploy that.
+services:
+  - type: web
+    name: unibase-backend
+    env: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: node ./server.js
+    envVars:
+      - key: HOST
+        sync: false
+      - key: DB_PORT
+        value: 4000 # TiDB Cloud default; use 3306 for plain MySQL
+      - key: DB_USER
+        sync: false
+      - key: DATABASE
+        sync: false
+      - key: PASSWORD
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: DB_SSL
+        value: true # TiDB Cloud requires TLS
+  - type: web
+    name: unibase-frontend
+    env: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_URL
+        sync: false # e.g. https://unibase-backend.onrender.com/api/v1

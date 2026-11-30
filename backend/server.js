@@ -1,7 +1,7 @@
 const http = require("http");
 const app = require("./app/app");
 const { createConnection } = require("./connectionDB");
-const PORT = process.env.PORT;
+const PORT = process.env.PORT || 8800;
 
 (async () => {
   try {
